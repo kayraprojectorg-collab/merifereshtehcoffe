@@ -1,0 +1,2298 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>تحلیل اقتصادی کافه‌رستوران فرشته — اختصاصی برای مریم</title>
+  <meta name="description" content="مدل مالی تعاملی و تحلیل واقع‌بینانه احداث کافه‌رستوران در خیابان فرشته تهران (دی ۱۴۰۵) — اختصاصی برای مریم" />
+  <meta property="og:title" content="تحلیل اقتصادی کافه‌رستوران فرشته — اختصاصی برای مریم" />
+  <meta property="og:description" content="بررسی نقطه سر به سر، سبد اقلام خوراکی، هزینه‌های واقعی منطقه ۱ و مقایسه بازده پروژه با دلار" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d1217;
+      --surface: #151c24;
+      --surface-2: #1d2631;
+      --border: #2a3644;
+      --text: #eef2f6;
+      --muted: #98a6b6;
+      --accent: #d4a853;
+      --accent-soft: rgba(212, 168, 83, 0.14);
+      --green: #2ecc71;
+      --green-soft: rgba(46, 204, 113, 0.14);
+      --red: #e74c3c;
+      --red-soft: rgba(231, 76, 60, 0.14);
+      --amber: #f39c12;
+      --amber-soft: rgba(243, 156, 18, 0.15);
+      --blue: #4aa3df;
+      --blue-soft: rgba(74, 163, 223, 0.14);
+      --radius: 14px;
+      --shadow: 0 8px 26px rgba(0, 0, 0, 0.24);
+    }
+
+    body.light {
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --surface-2: #f7f9fc;
+      --border: #dce2ea;
+      --text: #15202b;
+      --muted: #5a6a7a;
+      --accent: #9f7526;
+      --accent-soft: rgba(159, 117, 38, 0.11);
+      --green: #15803d;
+      --green-soft: rgba(21, 128, 61, 0.11);
+      --red: #c53030;
+      --red-soft: rgba(197, 48, 48, 0.10);
+      --amber: #b7791f;
+      --amber-soft: rgba(183, 121, 31, 0.12);
+      --blue: #1d6fa5;
+      --blue-soft: rgba(29, 111, 165, 0.10);
+      --shadow: 0 5px 18px rgba(15, 23, 42, 0.06);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      font-family: "Vazirmatn", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1340px;
+      margin: 0 auto;
+      padding: 14px 12px 44px;
+      overflow-x: clip;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 20px 18px 48px;
+      }
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      min-width: 0;
+      flex: 1 1 280px;
+    }
+
+    .dedication-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(212, 168, 83, 0.35);
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.02rem, 2.5vw, 1.32rem);
+      font-weight: 800;
+      line-height: 1.45;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.71rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: var(--blue);
+      border: 1px solid rgba(74, 163, 223, 0.35);
+      font-weight: 700;
+    }
+
+    .brand p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .top-actions {
+        width: auto;
+      }
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 12px;
+      min-height: 38px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .top-actions button {
+      flex: 1 1 auto;
+    }
+
+    @media (min-width: 640px) {
+      .top-actions button {
+        flex: 0 0 auto;
+      }
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button.active {
+      background: var(--accent);
+      color: #111;
+      border-color: var(--accent);
+    }
+
+    /* Preset Switcher */
+    .preset-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .preset-label {
+      font-size: 0.79rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 9px;
+      display: block;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 960px) {
+      .preset-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+
+    .preset-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+      padding: 9px 10px;
+      text-align: right;
+      width: 100%;
+      line-height: 1.4;
+    }
+
+    .preset-btn strong {
+      font-size: 0.77rem;
+    }
+
+    .preset-btn span {
+      font-size: 0.68rem;
+      opacity: 0.82;
+      font-weight: 400;
+    }
+
+    /* Main Grid — Mobile First: Results FIRST, Inputs cleanly accessible */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      width: 100%;
+    }
+
+    .results-col {
+      order: 1;
+      min-width: 0;
+    }
+
+    .inputs-col {
+      order: 2;
+      min-width: 0;
+    }
+
+    @media (min-width: 1040px) {
+      .main-grid {
+        grid-template-columns: minmax(0, 410px) minmax(0, 1fr);
+        gap: 16px;
+      }
+      .inputs-col {
+        order: 1;
+        position: sticky;
+        top: 16px;
+      }
+      .results-col {
+        order: 2;
+      }
+    }
+
+    /* Mobile Quick Jump Button */
+    .mobile-edit-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .mobile-edit-bar button {
+      flex: 1;
+      background: var(--accent-soft);
+      border-color: rgba(212, 168, 83, 0.45);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    @media (min-width: 1040px) {
+      .mobile-edit-bar {
+        display: none;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 17px;
+      }
+    }
+
+    .card + .card {
+      margin-top: 14px;
+    }
+
+    .card-title {
+      margin: 0 0 12px;
+      font-size: 0.91rem;
+      font-weight: 800;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title small {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    /* Accordion Groups */
+    details.group {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      margin-bottom: 9px;
+    }
+
+    details.group:last-child {
+      margin-bottom: 0;
+    }
+
+    details.group summary {
+      cursor: pointer;
+      font-size: 0.81rem;
+      font-weight: 800;
+      color: var(--accent);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+      min-height: 28px;
+    }
+
+    details.group summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .summary-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .chev {
+      display: inline-block;
+      transition: transform 0.16s ease;
+      font-size: 0.85rem;
+    }
+
+    details.group:not([open]) .chev {
+      transform: rotate(90deg);
+    }
+
+    .summary-chip {
+      font-size: 0.71rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .group-body {
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field:last-child {
+      margin-bottom: 2px;
+    }
+
+    .field-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+      font-size: 0.77rem;
+    }
+
+    .field-header label {
+      color: var(--text);
+      font-weight: 600;
+      flex: 1 1 140px;
+    }
+
+    .val-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .num-input {
+      width: 74px;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 7px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      direction: ltr;
+    }
+
+    .num-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .unit {
+      font-size: 0.69rem;
+      color: var(--muted);
+      min-width: 42px;
+      text-align: left;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 22px;
+      margin: 0;
+      display: block;
+    }
+
+    .horizon-group {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    /* Verdict Banner */
+    .verdict {
+      border-radius: var(--radius);
+      padding: 14px 15px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .verdict.good {
+      background: var(--green-soft);
+      border-color: rgba(46, 204, 113, 0.42);
+    }
+
+    .verdict.warn {
+      background: var(--amber-soft);
+      border-color: rgba(243, 156, 18, 0.45);
+    }
+
+    .verdict.bad {
+      background: var(--red-soft);
+      border-color: rgba(231, 76, 60, 0.45);
+    }
+
+    .verdict-text {
+      flex: 1 1 230px;
+      min-width: 0;
+    }
+
+    .verdict-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .verdict-desc {
+      font-size: 0.8rem;
+      opacity: 0.94;
+    }
+
+    .verdict-pill {
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      background: rgba(0, 0, 0, 0.22);
+      direction: ltr;
+      white-space: nowrap;
+    }
+
+    body.light .verdict-pill {
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 760px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 11px;
+      }
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .kpi-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+      line-height: 1.4;
+    }
+
+    .kpi-val {
+      font-size: clamp(0.95rem, 2.4vw, 1.12rem);
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .kpi-sub {
+      font-size: 0.69rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .acc { color: var(--accent); }
+    .blu { color: var(--blue); }
+
+    /* Chart */
+    .chart-controls {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chart-controls button {
+      padding: 5px 10px;
+      min-height: 32px;
+      font-size: 0.72rem;
+    }
+
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    svg.line-chart {
+      width: 100%;
+      height: auto;
+      display: block;
+      touch-action: pan-y;
+    }
+
+    .legend {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    @media (min-width: 640px) {
+      .legend {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: #0d1117;
+      color: #f0f6fc;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.72rem;
+      line-height: 1.55;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      z-index: 20;
+      width: 196px;
+      max-width: calc(100% - 12px);
+    }
+
+    /* Menu Basket Accordion + Grid */
+    .menu-summary-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 680px) {
+      .menu-summary-bar {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .ms-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+    }
+
+    .ms-box span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.68rem;
+    }
+
+    .ms-box strong {
+      font-size: 0.83rem;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 9px;
+      margin-top: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .menu-item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      min-width: 0;
+    }
+
+    .menu-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .menu-item-head strong {
+      font-size: 0.79rem;
+    }
+
+    .menu-item-rev {
+      font-size: 0.71rem;
+      color: var(--accent);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .menu-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .mini-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .mini-field label {
+      font-size: 0.66rem;
+      color: var(--muted);
+    }
+
+    .mini-field input {
+      width: 100%;
+      min-width: 0;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 6px 4px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-align: center;
+      direction: ltr;
+    }
+
+    .mini-field input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* Stacked Cost Bar */
+    .cost-bar {
+      height: 18px;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      background: var(--surface-2);
+      margin: 8px 0 11px;
+      border: 1px solid var(--border);
+    }
+
+    .cost-seg {
+      height: 100%;
+      transition: width 0.2s ease;
+    }
+
+    .cost-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 680px) {
+      .cost-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .cost-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .cost-chip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      color: var(--muted);
+      font-size: 0.68rem;
+    }
+
+    .cost-chip strong {
+      font-size: 0.81rem;
+    }
+
+    /* Sensitivity Matrix (Compact, Fits 360px phones effortlessly!) */
+    table.sens-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: clamp(0.66rem, 1.8vw, 0.76rem);
+    }
+
+    table.sens-table th,
+    table.sens-table td {
+      padding: 7px 3px;
+      border: 1px solid var(--border);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    table.sens-table th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .cell-current {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+      font-weight: 800;
+    }
+
+    /* Annual Summary: Table on Desktop, Clean Cards on Mobile */
+    .annual-desktop {
+      display: none;
+    }
+
+    .annual-mobile {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .annual-desktop {
+        display: block;
+      }
+      .annual-mobile {
+        display: none;
+      }
+    }
+
+    table.annual-table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 0.76rem;
+    }
+
+    table.annual-table th,
+    table.annual-table td {
+      padding: 9px 6px;
+      border: 1px solid var(--border);
+      text-align: center;
+    }
+
+    table.annual-table th {
+      background: var(--surface-2);
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .year-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+    }
+
+    .year-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .year-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .yc-item span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .yc-item strong {
+      font-size: 0.81rem;
+    }
+
+    .note-box {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border-right: 3px solid var(--accent);
+      font-size: 0.75rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .note-box strong {
+      color: var(--text);
+    }
+
+    .footer-sign {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { background: #fff !important; color: #111 !important; }
+      .top-actions, .preset-section, .mobile-edit-bar, .chart-controls, input[type="range"] { display: none !important; }
+      .main-grid { grid-template-columns: 1fr !important; }
+      .card, .kpi, .topbar { box-shadow: none !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="dedication-pill">تهیه‌شده اختصاصی برای مریم</div>
+        <h1>
+          مدل مالی و تحلیل واقع‌بینانه کافه‌رستوران
+          <span class="badge">خیابان فرشته • دی ۱۴۰۵</span>
+        </h1>
+        <p>برآورد دقیق سبد اقلام خوراکی، بهای تمام‌شده، پرسنل با بار قانونی، هزینه‌های منطقه ۱ و مقایسه بازده واقعی با دلار</p>
+      </div>
+      <div class="top-actions">
+        <button id="themeBtn" onclick="toggleTheme()">تم روشن / تیره</button>
+        <button onclick="copySummary()">کپی خلاصه عددی</button>
+        <button onclick="window.print()">چاپ / PDF</button>
+      </div>
+    </header>
+
+    <section class="preset-section">
+      <span class="preset-label">انتخاب سناریوی آماده بازار فرشته:</span>
+      <div class="preset-grid">
+        <button class="preset-btn active" id="preset-compact" onclick="applyPreset('compact', this)">
+          <strong>۱. جمع‌وجور (~۱۲۰م)</strong>
+          <span>سرمایه ۲۳م • اجاره ۵۵۰م</span>
+        </button>
+        <button class="preset-btn" id="preset-full" onclick="applyPreset('full', this)">
+          <strong>۲. کامل با تراس (~۲۴۰م)</strong>
+          <span>سرمایه ۵۶م • اجاره ۱م</span>
+        </button>
+        <button class="preset-btn" id="preset-lean" onclick="applyPreset('lean', this)">
+          <strong>۳. کافه‌بیکری آماده (~۸۵م)</strong>
+          <span>سرمایه ۱۱.۵م • اجاره ۳۶۰م</span>
+        </button>
+        <button class="preset-btn" id="preset-revshare" onclick="applyPreset('revshare', this)">
+          <strong>۴. مشارکت در فروش</strong>
+          <span>سرمایه ۱۳.۵م • ۱۸٪ فروش</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <!-- Results Column (First on Mobile, Left on Desktop) -->
+      <main class="results-col">
+        <div id="verdictBox" class="verdict bad">
+          <div class="verdict-text">
+            <div class="verdict-title" id="verdictTitle">—</div>
+            <div class="verdict-desc" id="verdictDesc">—</div>
+          </div>
+          <div class="verdict-pill" id="verdictPill">—</div>
+        </div>
+
+        <section class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-label">سرمایه درگیر روز اول</div>
+            <div class="kpi-val acc" id="kpiTotalCap">—</div>
+            <div class="kpi-sub" id="kpiTotalCapUsd">—</div>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-label">سر به سر نقدی ماهانه</div>
+            <div class="kpi-val" id="kpiBeCash">—</div>
+            <div class="kpi-sub" id="kpiBeCashCust">—</div>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-label">سر به سر واقعی (۳٪ فرصت)</div>
+            <div class="kpi-val" id="kpiBeReal">—</div>
+            <div class="kpi-sub" id="kpiBeRealCust">—</div>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-label">سود/زیان نقدی ماهانه</div>
+            <div class="kpi-val" id="kpiMonthlyCf">—</div>
+            <div class="kpi-sub" id="kpiMonthlyRev">—</div>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-label" id="kpiEndCafeLabel">ارزش نهایی پروژه</div>
+            <div class="kpi-val blu" id="kpiEndCafe">—</div>
+            <div class="kpi-sub" id="kpiEndCafeToman">—</div>
+          </div>
+
+          <div class="kpi">
+            <div class="kpi-label">اختلاف واقعی با دلار</div>
+            <div class="kpi-val" id="kpiVsUsd">—</div>
+            <div class="kpi-sub" id="kpiVsUsdSub">—</div>
+          </div>
+        </section>
+
+        <div class="mobile-edit-bar">
+          <button type="button" onclick="scrollToSection('menuSection')">تنظیم منو و فروش</button>
+          <button type="button" onclick="scrollToSection('inputsSection')">تنظیم ملک، هزینه و تورم</button>
+        </div>
+
+        <!-- Comparison Chart -->
+        <section class="card">
+          <div class="card-title">
+            <span>مقایسه ارزش دارایی: پروژه در برابر دلار</span>
+            <div class="chart-controls">
+              <button id="modeUsd" class="active" onclick="setChartMode('usd')">دلار ($)</button>
+              <button id="modeToman" onclick="setChartMode('toman')">میلیارد ت</button>
+            </div>
+          </div>
+          <div class="chart-wrap" id="chartWrap">
+            <svg id="mainChart" class="line-chart"></svg>
+            <div id="chartTooltip" class="tooltip"></div>
+          </div>
+          <div class="legend">
+            <div class="legend-item"><span class="dot" style="background:#4aa3df;"></span>ارزش خالص پروژه (نقد دلاری انباشته + رهن برگشتی + ارزش دست‌دوم تجهیزات و دکور)</div>
+            <div class="legend-item"><span class="dot" style="background:#d4a853;"></span>معیار مقایسه: نگهداری کل سرمایه اولیه در دلار</div>
+          </div>
+        </section>
+
+        <!-- Monthly Cost Structure -->
+        <section class="card">
+          <div class="card-title">
+            <span>ساختار درآمد و هزینه ماهانه</span>
+            <small id="marginSummary">—</small>
+          </div>
+          <div class="cost-bar" id="costBar"></div>
+          <div class="cost-list" id="costList"></div>
+        </section>
+
+        <!-- Realistic Menu & Food Cost Module -->
+        <section class="card" id="menuSection">
+          <div class="card-title">
+            <span>سبد واقعی اقلام خوراکی و نوشیدنی</span>
+            <small>قیمت‌های روز فرشته</small>
+          </div>
+
+          <div class="menu-summary-bar">
+            <div class="ms-box">
+              <span>فروش ماهانه (بعد از افت فصلی)</span>
+              <strong id="msMonthlyRev">—</strong>
+            </div>
+            <div class="ms-box">
+              <span>مشتری معادل روزانه</span>
+              <strong id="msDailyCust">—</strong>
+            </div>
+            <div class="ms-box">
+              <span>میانگین فاکتور هر نفر</span>
+              <strong id="msAvgCheck">—</strong>
+            </div>
+            <div class="ms-box">
+              <span>حاشیه سود واقعی (با ضایعات)</span>
+              <strong id="msNetGm">—</strong>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom: 10px;">
+            <div class="field-header">
+              <label for="trafficScale">ضریب کلی حجم فروش روزانه (روزهای شلوغ / خلوت)</label>
+              <div class="val-input-wrap">
+                <input class="num-input" type="number" id="trafficScale" step="5" min="30" max="250" value="100" />
+                <span class="unit">درصد</span>
+              </div>
+            </div>
+            <input type="range" id="trafficScale_r" min="40" max="200" step="5" value="100" />
+          </div>
+
+          <details class="group" id="menuDetails" open>
+            <summary>
+              <span class="summary-left"><span class="chev">▾</span>ویرایش ۶ گروه اقلام منو (تعداد، قیمت، درصد مواد اولیه)</span>
+              <span class="summary-chip">۶ گروه</span>
+            </summary>
+            <div class="group-body">
+              <div class="menu-grid" id="menuGrid"></div>
+            </div>
+          </details>
+        </section>
+
+        <!-- Sensitivity Matrix -->
+        <section class="card">
+          <div class="card-title">
+            <span>ماتریس حساسیت (اختلاف دلاری نسبت به دلار)</span>
+            <small>سطر: مشتری روزانه | ستون: قیمت منو</small>
+          </div>
+          <table class="sens-table" id="sensTable"></table>
+        </section>
+
+        <!-- Annual Summary -->
+        <section class="card">
+          <div class="card-title">
+            <span>گزارش سالانه و فرسایش دلاری رهن</span>
+            <small>اعداد تومانی به نرخ روز هر سال</small>
+          </div>
+          <div class="annual-desktop">
+            <table class="annual-table" id="summaryTable"></table>
+          </div>
+          <div class="annual-mobile" id="summaryCards"></div>
+
+          <div class="note-box">
+            <strong>مفروضات واقع‌بینانه مدل برای تصمیم‌گیری مریم:</strong>
+            ارزش بازیافتی دکور و تأسیسات در پایان دوره فقط <strong>۱۰٪ دلاری</strong> (چون در تخلیه عملاً غیرقابل‌انتقال است) و ارزش بازیافتی تجهیزات آشپزخانه و بار <strong>۴۵٪ دلاری</strong> لحاظ شده است. ودیعه/رهن به تومان ثابت می‌ماند و هر سال با رشد دلار دچار افت قدرت خرید می‌شود. اجاره هر ۱۲ ماه متناسب با تورم هزینه‌ها تعدیل می‌گردد و شکاف بین تورم مواد غذایی (پیش‌فرض ۸۵٪) و رشد قیمت منو (۶۵٪) به‌صورت واقعی روی حاشیه سود اعمال می‌شود.
+          </div>
+        </section>
+      </main>
+
+      <!-- Inputs Column (Right on Desktop, Clean Accordions below Results on Mobile) -->
+      <aside class="inputs-col" id="inputsSection">
+        <div class="card">
+          <h2 class="card-title">
+            تنظیم ورودی‌های ملک، پرسنل و اقتصاد
+            <small>تغییر لحظه‌ای</small>
+          </h2>
+
+          <!-- 1. CAPEX & Real Estate -->
+          <details class="group" id="grpCapex" open>
+            <summary>
+              <span class="summary-left"><span class="chev">▾</span>۱. سرمایه اولیه و قرارداد ملک</span>
+              <span class="summary-chip" id="sumCapexChip">—</span>
+            </summary>
+            <div class="group-body">
+              <div class="field">
+                <div class="field-header">
+                  <label for="deposit">ودیعه / رهن ملک (منجمد به تومان)</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="deposit" step="0.5" min="0" max="100" value="7" />
+                    <span class="unit">میلیارد</span>
+                  </div>
+                </div>
+                <input type="range" id="deposit_r" min="0" max="50" step="0.5" value="7" />
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="decor">بازسازی، دکور و تأسیسات (هود، برق، تهویه)</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="decor" step="0.5" min="0" max="80" value="7" />
+                    <span class="unit">میلیارد</span>
+                  </div>
+                </div>
+                <input type="range" id="decor_r" min="0" max="40" step="0.5" value="7" />
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="equip">تجهیزات بار و آشپزخانه (اسپرسو، فر، یخچال، ظروف)</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="equip" step="0.5" min="0" max="60" value="5.5" />
+                    <span class="unit">میلیارد</span>
+                  </div>
+                </div>
+                <input type="range" id="equip_r" min="0" max="30" step="0.5" value="5.5" />
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="preopen">پیش‌راه‌اندازی، مجوز، برندینگ و اجاره ساخت</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="preopen" step="0.25" min="0" max="20" value="1.5" />
+                    <span class="unit">میلیارد</span>
+                  </div>
+                </div>
+                <input type="range" id="preopen_r" min="0" max="10" step="0.25" value="1.5" />
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="workingCap">سرمایه در گردش نقدی (پشتیبان ماه‌های اول)</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="workingCap" step="0.5" min="0" max="25" value="2" />
+                    <span class="unit">میلیارد</span>
+                  </div>
+                </div>
+                <input type="range" id="workingCap_r" min="0" max="12" step="0.5" value="2" />
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="rent">اجاره نقدی ماهانه</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="rent" step="25" min="0" max="5000" value="550" />
+                    <span class="unit">میلیون</span>
+                  </div>
+                </div>
+                <input type="range" id="rent_r" min="0" max="2500" step="25" value="550" />
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="revShare">سهم مشارکت مالک از فروش (در صورت قرارداد درصدی)</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="revShare" step="1" min="0" max="40" value="0" />
+                    <span class="unit">درصد</span>
+                  </div>
+                </div>
+                <input type="range" id="revShare_r" min="0" max="35" step="1" value="0" />
+              </div>
+            </div>
+          </details>
+
+          <!-- 2. Staffing -->
+          <details class="group" id="grpStaff" open>
+            <summary>
+              <span class="summary-left"><span class="chev">▾</span>۲. پرسنل و بار قانونی حقوق</span>
+              <span class="summary-chip" id="sumStaffChip">—</span>
+            </summary>
+            <div class="group-body">
+              <div class="field">
+                <div class="field-header">
+                  <label for="barCount">تیم بار (باریستا و کمک‌بار — میانگین ۳۲م)</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="barCount" step="1" min="0" max="25" value="3" />
+                    <span class="unit">نفر</span>
+                  </div>
+                </div>
+                <input type="range" id="barCount_r" min="0" max="15" step="1" value="3" />
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="kitchenCount">آشپزخانه (شف، کمک‌آشپز، ظرفشور — میانگین ۳۸م)</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="kitchenCount" step="1" min="0" max="30" value="4" />
+                    <span class="unit">نفر</span>
+                  </div>
+                </div>
+                <input type="range" id="kitchenCount_r" min="0" max="20" step="1" value="4" />
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="floorCount">سالن، هاست و صندوق (میانگین ۲۵م)</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="floorCount" step="1" min="0" max="30" value="4" />
+                    <span class="unit">نفر</span>
+                  </div>
+                </div>
+                <input type="range" id="floorCount_r" min="0" max="20" step="1" value="4" />
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="mgrCost">مدیریت داخلی، سرشیفت و حسابدار</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="mgrCost" step="5" min="0" max="300" value="55" />
+                    <span class="unit">میلیون</span>
+                  </div>
+                </div>
+                <input type="range" id="mgrCost_r" min="0" max="180" step="5" value="55" />
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="payrollBurden">بار قانونی (بیمه کارفرما، عیدی، سنوات، غذا)</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="payrollBurden" step="1" min="0" max="50" value="28" />
+                    <span class="unit">درصد</span>
+                  </div>
+                </div>
+                <input type="range" id="payrollBurden_r" min="0" max="45" step="1" value="28" />
+              </div>
+            </div>
+          </details>
+
+          <!-- 3. Detailed OPEX -->
+          <details class="group" id="grpOpex">
+            <summary>
+              <span class="summary-left"><span class="chev">▾</span>۳. هزینه‌های جاری، واله و مالیات</span>
+              <span class="summary-chip" id="sumOpexChip">—</span>
+            </summary>
+            <div class="group-body">
+              <div class="field">
+                <div class="field-header">
+                  <label for="utilities">برق تجاری، گاز، آب، اینترنت و پشتیبان (UPS)</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="utilities" step="5" min="5" max="400" value="45" />
+                    <span class="unit">میلیون</span>
+                  </div>
+                </div>
+                <input type="range" id="utilities_r" min="10" max="200" step="5" value="45" />
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="valetCost">واله پارکینگ (Valet) و شارژ ساختمان</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="valetCost" step="5" min="0" max="300" value="55" />
+                    <span class="unit">میلیون</span>
+                  </div>
+                </div>
+                <input type="range" id="valetCost_r" min="0" max="200" step="5" value="55" />
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="marketing">مارکتینگ، اینستاگرام و تولید محتوا</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="marketing" step="5" min="0" max="400" value="60" />
+                    <span class="unit">میلیون</span>
+                  </div>
+                </div>
+                <input type="range" id="marketing_r" min="0" max="250" step="5" value="60" />
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="maint">تعمیر تجهیزات، شوینده و نرم‌افزار صندوق</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="maint" step="5" min="5" max="300" value="45" />
+                    <span class="unit">میلیون</span>
+                  </div>
+                </div>
+                <input type="range" id="maint_r" min="10" max="180" step="5" value="45" />
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="wastagePct">ضایعات مواد غذایی و کسری انبار</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="wastagePct" step="0.5" min="0" max="15" value="3.5" />
+                    <span class="unit">٪ فروش</span>
+                  </div>
+                </div>
+                <input type="range" id="wastagePct_r" min="0" max="10" step="0.5" value="3.5" />
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="packPlatformPct">بسته‌بندی، کارمزد پوز و پلتفرم‌ها</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="packPlatformPct" step="0.5" min="0" max="15" value="3.5" />
+                    <span class="unit">٪ فروش</span>
+                  </div>
+                </div>
+                <input type="range" id="packPlatformPct_r" min="0" max="12" step="0.5" value="3.5" />
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="taxPct">نرخ مؤثر مالیات بر سود مثبت</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="taxPct" step="1" min="0" max="30" value="18" />
+                    <span class="unit">٪ سود</span>
+                  </div>
+                </div>
+                <input type="range" id="taxPct_r" min="0" max="25" step="1" value="18" />
+              </div>
+            </div>
+          </details>
+
+          <!-- 4. Macro -->
+          <details class="group" id="grpMacro">
+            <summary>
+              <span class="summary-left"><span class="chev">▾</span>۴. تورم، دلار و ریسک انرژی</span>
+              <span class="summary-chip" id="sumMacroChip">—</span>
+            </summary>
+            <div class="group-body">
+              <div class="field">
+                <div class="field-header">
+                  <label>افق زمانی بررسی</label>
+                </div>
+                <div class="horizon-group">
+                  <button type="button" id="h-12" onclick="setHorizon(12)">۱۲ ماهه</button>
+                  <button type="button" id="h-24" class="active" onclick="setHorizon(24)">۲۴ ماهه</button>
+                  <button type="button" id="h-36" onclick="setHorizon(36)">۳۶ ماهه</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="rampMonths">مدت رسیدن به فروش هدف (شروع از ۴۵٪)</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="rampMonths" step="1" min="1" max="12" value="4" />
+                    <span class="unit">ماه</span>
+                  </div>
+                </div>
+                <input type="range" id="rampMonths_r" min="1" max="12" step="1" value="4" />
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="seasonLoss">افت فصلی (تعطیلی تراس، قطعی برق، محرم)</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="seasonLoss" step="1" min="0" max="30" value="8" />
+                    <span class="unit">درصد</span>
+                  </div>
+                </div>
+                <input type="range" id="seasonLoss_r" min="0" max="25" step="1" value="8" />
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="usdRate">نرخ فعلی دلار (دی ۱۴۰۵)</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="usdRate" step="5" min="50" max="1000" value="289" />
+                    <span class="unit">هزار ت</span>
+                  </div>
+                </div>
+                <input type="range" id="usdRate_r" min="150" max="500" step="5" value="289" />
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="usdGrowth">رشد سالانه دلار (معیار مقایسه)</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="usdGrowth" step="5" min="10" max="180" value="65" />
+                    <span class="unit">٪ سال</span>
+                  </div>
+                </div>
+                <input type="range" id="usdGrowth_r" min="15" max="140" step="5" value="65" />
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="foodInf">تورم سالانه مواد غذایی و قهوه</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="foodInf" step="5" min="15" max="180" value="85" />
+                    <span class="unit">٪ سال</span>
+                  </div>
+                </div>
+                <input type="range" id="foodInf_r" min="25" max="150" step="5" value="85" />
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="opexInf">رشد سالانه حقوق، اجاره و هزینه‌های جاری</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="opexInf" step="5" min="15" max="180" value="70" />
+                    <span class="unit">٪ سال</span>
+                  </div>
+                </div>
+                <input type="range" id="opexInf_r" min="20" max="140" step="5" value="70" />
+              </div>
+
+              <div class="field">
+                <div class="field-header">
+                  <label for="menuGrowth">توان افزایش سالانه قیمت منو</label>
+                  <div class="val-input-wrap">
+                    <input class="num-input" type="number" id="menuGrowth" step="5" min="15" max="180" value="65" />
+                    <span class="unit">٪ سال</span>
+                  </div>
+                </div>
+                <input type="range" id="menuGrowth_r" min="20" max="140" step="5" value="65" />
+              </div>
+            </div>
+          </details>
+        </div>
+      </aside>
+    </div>
+
+    <div class="footer-sign">
+      تهیه‌شده اختصاصی برای مریم — تحلیل اقتصادی پروژه کافه‌رستوران خیابان فرشته (دی ۱۴۰۵)
+    </div>
+  </div>
+
+  <script>
+    const MENU_DEFS = [
+      { id: 'hotCoffee',  name: 'قهوه تخصصی و نوشیدنی گرم' },
+      { id: 'coldDrink',  name: 'نوشیدنی سرد، ماچا و ماکتیل' },
+      { id: 'breakfast',  name: 'صبحانه، برانچ و بیکری' },
+      { id: 'mainFood',   name: 'غذای اصلی (برگر، پاستا، سالاد)' },
+      { id: 'pizzaSteak', name: 'پیتزا ایتالیایی و ویژه/استیک' },
+      { id: 'dessert',    name: 'کیک روز و دسر' }
+    ];
+
+    const FIELDS = [
+      'deposit', 'decor', 'equip', 'preopen', 'workingCap', 'rent', 'revShare',
+      'barCount', 'kitchenCount', 'floorCount', 'mgrCost', 'payrollBurden',
+      'utilities', 'valetCost', 'marketing', 'maint', 'wastagePct', 'packPlatformPct', 'taxPct',
+      'rampMonths', 'seasonLoss', 'usdRate', 'usdGrowth', 'foodInf', 'opexInf', 'menuGrowth',
+      'trafficScale'
+    ];
+
+    const PRESETS = {
+      compact: {
+        deposit: 7, decor: 7, equip: 5.5, preopen: 1.5, workingCap: 2, rent: 550, revShare: 0,
+        barCount: 3, kitchenCount: 4, floorCount: 4, mgrCost: 55, payrollBurden: 28,
+        utilities: 45, valetCost: 55, marketing: 60, maint: 45, wastagePct: 3.5, packPlatformPct: 3.5, taxPct: 18,
+        rampMonths: 4, seasonLoss: 8, usdRate: 289, usdGrowth: 65, foodInf: 85, opexInf: 70, menuGrowth: 65, trafficScale: 100,
+        menu: {
+          hotCoffee:  { qty: 48, price: 290,  cogs: 30 },
+          coldDrink:  { qty: 26, price: 460,  cogs: 34 },
+          breakfast:  { qty: 22, price: 680,  cogs: 40 },
+          mainFood:   { qty: 24, price: 980,  cogs: 45 },
+          pizzaSteak: { qty: 10, price: 1550, cogs: 48 },
+          dessert:    { qty: 18, price: 390,  cogs: 36 }
+        }
+      },
+      full: {
+        deposit: 25, decor: 14, equip: 10, preopen: 3, workingCap: 4, rent: 1000, revShare: 0,
+        barCount: 5, kitchenCount: 8, floorCount: 8, mgrCost: 95, payrollBurden: 30,
+        utilities: 85, valetCost: 85, marketing: 95, maint: 75, wastagePct: 4.0, packPlatformPct: 3.5, taxPct: 18,
+        rampMonths: 5, seasonLoss: 12, usdRate: 289, usdGrowth: 65, foodInf: 85, opexInf: 70, menuGrowth: 65, trafficScale: 100,
+        menu: {
+          hotCoffee:  { qty: 70, price: 310,  cogs: 30 },
+          coldDrink:  { qty: 45, price: 480,  cogs: 34 },
+          breakfast:  { qty: 35, price: 720,  cogs: 40 },
+          mainFood:   { qty: 48, price: 1050, cogs: 45 },
+          pizzaSteak: { qty: 24, price: 1650, cogs: 48 },
+          dessert:    { qty: 30, price: 420,  cogs: 36 }
+        }
+      },
+      lean: {
+        deposit: 3.5, decor: 2.5, equip: 3.2, preopen: 0.8, workingCap: 1.5, rent: 360, revShare: 0,
+        barCount: 3, kitchenCount: 2, floorCount: 2, mgrCost: 35, payrollBurden: 25,
+        utilities: 28, valetCost: 20, marketing: 45, maint: 28, wastagePct: 2.5, packPlatformPct: 4.5, taxPct: 18,
+        rampMonths: 3, seasonLoss: 5, usdRate: 289, usdGrowth: 65, foodInf: 80, opexInf: 70, menuGrowth: 68, trafficScale: 100,
+        menu: {
+          hotCoffee:  { qty: 75, price: 280,  cogs: 29 },
+          coldDrink:  { qty: 38, price: 440,  cogs: 32 },
+          breakfast:  { qty: 36, price: 620,  cogs: 37 },
+          mainFood:   { qty: 12, price: 880,  cogs: 42 },
+          pizzaSteak: { qty: 0,  price: 1450, cogs: 46 },
+          dessert:    { qty: 32, price: 370,  cogs: 34 }
+        }
+      },
+      revshare: {
+        deposit: 0, decor: 5.5, equip: 5, preopen: 1, workingCap: 2, rent: 0, revShare: 18,
+        barCount: 3, kitchenCount: 4, floorCount: 4, mgrCost: 55, payrollBurden: 28,
+        utilities: 45, valetCost: 50, marketing: 60, maint: 42, wastagePct: 3.5, packPlatformPct: 3.5, taxPct: 18,
+        rampMonths: 4, seasonLoss: 8, usdRate: 289, usdGrowth: 65, foodInf: 85, opexInf: 70, menuGrowth: 65, trafficScale: 100,
+        menu: {
+          hotCoffee:  { qty: 55, price: 295,  cogs: 30 },
+          coldDrink:  { qty: 32, price: 470,  cogs: 34 },
+          breakfast:  { qty: 26, price: 700,  cogs: 40 },
+          mainFood:   { qty: 30, price: 1000, cogs: 45 },
+          pizzaSteak: { qty: 14, price: 1600, cogs: 48 },
+          dessert:    { qty: 22, price: 400,  cogs: 36 }
+        }
+      }
+    };
+
+    let menuState = JSON.parse(JSON.stringify(PRESETS.compact.menu));
+    let horizonMonths = 24;
+    let chartMode = 'usd';
+    let lastSim = null;
+
+    function fmtNum(n, dec = 0) {
+      if (!isFinite(n)) return '—';
+      return n.toLocaleString('fa-IR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function fmtSigned(n, dec = 0) {
+      if (!isFinite(n)) return '—';
+      const sign = n > 0 ? '+' : (n < 0 ? '−' : '');
+      return sign + Math.abs(n).toLocaleString('fa-IR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+    }
+
+    function fmtUsd(n) {
+      const sign = n < 0 ? '−' : '';
+      return sign + '$' + Math.round(Math.abs(n)).toLocaleString('en-US');
+    }
+
+    function fmtSignedUsd(n) {
+      const sign = n > 0 ? '+' : (n < 0 ? '−' : '');
+      return sign + '$' + Math.round(Math.abs(n)).toLocaleString('en-US');
+    }
+
+    function fmtSignedUsdCompact(n) {
+      const sign = n > 0 ? '+' : (n < 0 ? '−' : '');
+      const abs = Math.abs(n);
+      if (abs >= 10000) return sign + '$' + Math.round(abs / 1000) + 'k';
+      if (abs >= 1000) return sign + '$' + (abs / 1000).toFixed(1).replace(/\.0$/, '') + 'k';
+      return sign + '$' + Math.round(abs);
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (id === 'menuSection') {
+        document.getElementById('menuDetails').open = true;
+      } else if (id === 'inputsSection') {
+        document.getElementById('grpCapex').open = true;
+      }
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function buildMenuCards() {
+      const grid = document.getElementById('menuGrid');
+      grid.innerHTML = MENU_DEFS.map(def => {
+        const it = menuState[def.id];
+        return `
+          <div class="menu-item-card">
+            <div class="menu-item-head">
+              <strong>${def.name}</strong>
+              <span class="menu-item-rev" id="mrev-${def.id}">—</span>
+            </div>
+            <div class="menu-inputs">
+              <div class="mini-field">
+                <label>فروش/روز</label>
+                <input type="number" inputmode="numeric" min="0" max="500" step="2" id="mq-${def.id}" value="${it.qty}" oninput="onMenuChange('${def.id}','qty',this.value)" />
+              </div>
+              <div class="mini-field">
+                <label>قیمت (هزت)</label>
+                <input type="number" inputmode="numeric" min="50" max="5000" step="20" id="mp-${def.id}" value="${it.price}" oninput="onMenuChange('${def.id}','price',this.value)" />
+              </div>
+              <div class="mini-field">
+                <label>مواد (٪)</label>
+                <input type="number" inputmode="numeric" min="10" max="80" step="1" id="mc-${def.id}" value="${it.cogs}" oninput="onMenuChange('${def.id}','cogs',this.value)" />
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function onMenuChange(id, key, val) {
+      menuState[id][key] = Math.max(0, parseFloat(val) || 0);
+      clearPresetActive();
+      renderAll();
+    }
+
+    function getParams() {
+      const p = {};
+      FIELDS.forEach(id => {
+        p[id] = parseFloat(document.getElementById(id).value) || 0;
+      });
+      p.horizonMonths = horizonMonths;
+      p.menu = JSON.parse(JSON.stringify(menuState));
+      return p;
+    }
+
+    function computeMenuMetrics(p, trafficMult = 1, priceMult = 1) {
+      const scale = (p.trafficScale / 100) * trafficMult;
+      let dailyItems = 0;
+      let dailyRevM = 0;
+      let dailyDirectCogsM = 0;
+      const perItemRevM = {};
+
+      MENU_DEFS.forEach(def => {
+        const it = p.menu[def.id];
+        const q = it.qty * scale;
+        const pr = it.price * priceMult;
+        const revM = (q * pr) / 1000;
+        const cogsM = revM * (it.cogs / 100);
+        dailyItems += q;
+        dailyRevM += revM;
+        dailyDirectCogsM += cogsM;
+        perItemRevM[def.id] = revM * 30;
+      });
+
+      const seasonFactor = Math.max(0.5, 1 - p.seasonLoss / 100);
+      const monthlyRevNominalM = dailyRevM * 30;
+      const monthlyRevEffM = monthlyRevNominalM * seasonFactor;
+      const directCogsRatio = dailyRevM > 0 ? (dailyDirectCogsM / dailyRevM) : 0.40;
+      const dailyCust = (dailyItems / 1.7) * seasonFactor;
+      const avgCheckK = dailyCust > 0 ? (monthlyRevEffM * 1000) / (dailyCust * 30) : 0;
+
+      return {
+        dailyItems,
+        dailyCust,
+        avgCheckK,
+        monthlyRevNominalM,
+        monthlyRevEffM,
+        directCogsRatio,
+        seasonFactor,
+        perItemRevM
+      };
+    }
+
+    function simulate(p, trafficMult = 1, priceMult = 1) {
+      const depositM = p.deposit * 1000;
+      const decorM = p.decor * 1000;
+      const equipM = p.equip * 1000;
+      const preopenM = p.preopen * 1000;
+      const workCapM = p.workingCap * 1000;
+      const totalInitialM = depositM + decorM + equipM + preopenM + workCapM;
+      const usd0 = Math.max(1, p.usdRate);
+
+      const totalInitialUsd = (totalInitialM * 1000) / usd0;
+      const decorUsd0 = (decorM * 1000) / usd0;
+      const equipUsd0 = (equipM * 1000) / usd0;
+      let cashUsd = (workCapM * 1000) / usd0;
+
+      const menuM = computeMenuMetrics(p, trafficMult, priceMult);
+      const revEffM = menuM.monthlyRevEffM;
+
+      const basePayrollM = (p.barCount * 32) + (p.kitchenCount * 38) + (p.floorCount * 25) + p.mgrCost;
+      const totalStaffCount = p.barCount + p.kitchenCount + p.floorCount + (p.mgrCost > 0 ? 1 : 0);
+      const staffTotalM = basePayrollM * (1 + p.payrollBurden / 100);
+
+      const opexFixedM = p.utilities + p.valetCost + p.marketing + p.maint;
+      const fixedCashM = p.rent + staffTotalM + opexFixedM;
+
+      const directCogsRatio = menuM.directCogsRatio;
+      const wastageRatio = p.wastagePct / 100;
+      const packPlatRatio = p.packPlatformPct / 100;
+      const revShareRatio = p.revShare / 100;
+      const totalVarRatio = Math.min(0.92, directCogsRatio + wastageRatio + packPlatRatio + revShareRatio);
+      const contribRatio = Math.max(0.05, 1 - totalVarRatio);
+      const netGmRatio = Math.max(0, 1 - (directCogsRatio + wastageRatio));
+
+      const oppCostM = totalInitialM * 0.03;
+      const beCashRevM = fixedCashM / contribRatio;
+      const beCashCust = menuM.avgCheckK > 0 ? (beCashRevM * 1000) / (30 * menuM.avgCheckK) : 0;
+
+      const beRealRevM = (fixedCashM + oppCostM) / contribRatio;
+      const beRealCust = menuM.avgCheckK > 0 ? (beRealRevM * 1000) / (30 * menuM.avgCheckK) : 0;
+
+      const m1DirectCogsM = revEffM * directCogsRatio;
+      const m1WastageM = revEffM * wastageRatio;
+      const m1PackPlatM = revEffM * packPlatRatio;
+      const m1RevShareM = revEffM * revShareRatio;
+      const m1EbtM = revEffM - (m1DirectCogsM + m1WastageM + m1PackPlatM + m1RevShareM + fixedCashM);
+      const m1TaxM = m1EbtM > 0 ? m1EbtM * (p.taxPct / 100) : 0;
+      const m1NetCfM = m1EbtM - m1TaxM;
+
+      const timeline = [{
+        m: 0,
+        usdRate: usd0,
+        cafeUsd: totalInitialUsd,
+        benchUsd: totalInitialUsd,
+        cafeTomanB: totalInitialM / 1000,
+        benchTomanB: totalInitialM / 1000,
+        revM: 0,
+        cfM: 0,
+        cfUsd: 0,
+        depositUsd: (depositM * 1000) / usd0
+      }];
+
+      const years = [];
+      let yRev = 0, yCost = 0, yCfM = 0, yCfUsd = 0;
+
+      for (let m = 1; m <= p.horizonMonths; m++) {
+        const usdM = usd0 * Math.pow(1 + p.usdGrowth / 100, m / 12);
+        const menuIdx = Math.pow(1 + p.menuGrowth / 100, (m - 1) / 12);
+        const foodIdx = Math.pow(1 + p.foodInf / 100, (m - 1) / 12);
+        const opexIdx = Math.pow(1 + p.opexInf / 100, (m - 1) / 12);
+        const rentStep = Math.floor((m - 1) / 12);
+        const rentM = p.rent * Math.pow(1 + p.opexInf / 100, rentStep);
+
+        let rampFactor = 1;
+        if (p.rampMonths > 1 && m <= p.rampMonths) {
+          rampFactor = 0.45 + 0.55 * ((m - 1) / (p.rampMonths - 1));
+        }
+
+        const revM = revEffM * rampFactor * menuIdx;
+        const effDirectCogsR = Math.min(0.82, directCogsRatio * (foodIdx / menuIdx));
+        const cogsAndWasteM = revM * (effDirectCogsR + wastageRatio);
+        const packAndShareM = revM * (packPlatRatio + revShareRatio);
+        const staffM = staffTotalM * opexIdx;
+        const opexM = opexFixedM * opexIdx;
+        const preTaxCostM = cogsAndWasteM + packAndShareM + rentM + staffM + opexM;
+        const ebtM = revM - preTaxCostM;
+        const taxM = ebtM > 0 ? ebtM * (p.taxPct / 100) : 0;
+        const totalCostM = preTaxCostM + taxM;
+        const cfM = revM - totalCostM;
+        const cfUsd = (cfM * 1000) / usdM;
+
+        cashUsd += cfUsd;
+
+        const depositUsdM = (depositM * 1000) / usdM;
+        const prog = m / p.horizonMonths;
+        const decorSalvUsd = decorUsd0 * (0.35 - 0.25 * prog);
+        const equipSalvUsd = equipUsd0 * (0.65 - 0.20 * prog);
+
+        const cafeUsdM = cashUsd + depositUsdM + decorSalvUsd + equipSalvUsd;
+        const benchUsdM = totalInitialUsd;
+
+        timeline.push({
+          m,
+          usdRate: usdM,
+          cafeUsd: cafeUsdM,
+          benchUsd: benchUsdM,
+          cafeTomanB: (cafeUsdM * usdM) / 1000000,
+          benchTomanB: (benchUsdM * usdM) / 1000000,
+          revM,
+          cfM,
+          cfUsd,
+          depositUsd: depositUsdM
+        });
+
+        yRev += revM;
+        yCost += totalCostM;
+        yCfM += cfM;
+        yCfUsd += cfUsd;
+
+        if (m % 12 === 0 || m === p.horizonMonths) {
+          years.push({
+            year: Math.ceil(m / 12),
+            endMonth: m,
+            revB: yRev / 1000,
+            costB: yCost / 1000,
+            cfB: yCfM / 1000,
+            cfUsd: yCfUsd,
+            usdRateEnd: usdM,
+            depositLossUsd: ((depositM * 1000) / usd0) - depositUsdM,
+            cafeUsdEnd: cafeUsdM
+          });
+          yRev = 0; yCost = 0; yCfM = 0; yCfUsd = 0;
+        }
+      }
+
+      const last = timeline[timeline.length - 1];
+      const diffUsd = last.cafeUsd - last.benchUsd;
+      const roiUsdPct = totalInitialUsd > 0 ? (diffUsd / totalInitialUsd) * 100 : 0;
+
+      return {
+        p,
+        menuM,
+        totalInitialM,
+        totalInitialUsd,
+        totalStaffCount,
+        staffTotalM,
+        opexFixedM,
+        fixedCashM,
+        netGmRatio,
+        beCashRevM,
+        beCashCust,
+        beRealRevM,
+        beRealCust,
+        revEffM,
+        m1DirectCogsM,
+        m1WastageM,
+        m1PackPlatM,
+        m1RevShareM,
+        m1TaxM,
+        m1NetCfM,
+        timeline,
+        years,
+        endCafeUsd: last.cafeUsd,
+        endCafeTomanB: last.cafeTomanB,
+        diffUsd,
+        roiUsdPct
+      };
+    }
+
+    function renderAll() {
+      const p = getParams();
+      const s = simulate(p);
+      lastSim = s;
+
+      document.getElementById('sumCapexChip').textContent = fmtNum(s.totalInitialM / 1000, 1) + ' میلیارد';
+      document.getElementById('sumStaffChip').textContent = fmtNum(s.totalStaffCount) + ' نفر • ' + fmtNum(s.staffTotalM, 0) + 'م';
+      document.getElementById('sumOpexChip').textContent = fmtNum(s.opexFixedM, 0) + 'م + مالیات';
+      document.getElementById('sumMacroChip').textContent = fmtNum(p.horizonMonths) + ' ماه • دلار ' + fmtNum(p.usdRate);
+
+      MENU_DEFS.forEach(def => {
+        const el = document.getElementById('mrev-' + def.id);
+        if (el) el.textContent = fmtNum(s.menuM.perItemRevM[def.id], 0) + ' م/ماه';
+      });
+      document.getElementById('msMonthlyRev').textContent = fmtNum(s.revEffM / 1000, 2) + ' میلیارد';
+      document.getElementById('msDailyCust').textContent = fmtNum(Math.round(s.menuM.dailyCust)) + ' نفر/روز';
+      document.getElementById('msAvgCheck').textContent = fmtNum(Math.round(s.menuM.avgCheckK)) + ' هزت';
+      document.getElementById('msNetGm').textContent = fmtNum(s.netGmRatio * 100, 1) + '٪';
+
+      document.getElementById('kpiTotalCap').textContent = fmtNum(s.totalInitialM / 1000, 1) + ' میلیارد ت';
+      document.getElementById('kpiTotalCapUsd').textContent = fmtUsd(s.totalInitialUsd) + ' (دلار ' + fmtNum(p.usdRate) + ')';
+
+      document.getElementById('kpiBeCash').textContent = fmtNum(s.beCashRevM / 1000, 2) + ' م.ت/ماه';
+      document.getElementById('kpiBeCashCust').textContent = fmtNum(Math.ceil(s.beCashCust)) + ' مشتری/روز (فعلی: ' + fmtNum(Math.round(s.menuM.dailyCust)) + ')';
+
+      document.getElementById('kpiBeReal').textContent = fmtNum(s.beRealRevM / 1000, 2) + ' م.ت/ماه';
+      document.getElementById('kpiBeRealCust').textContent = 'حدود ' + fmtNum(Math.ceil(s.beRealCust)) + ' مشتری/روز';
+
+      const cfEl = document.getElementById('kpiMonthlyCf');
+      cfEl.textContent = fmtSigned(s.m1NetCfM, 0) + ' میلیون ت';
+      cfEl.className = 'kpi-val ' + (s.m1NetCfM >= 0 ? 'pos' : 'neg');
+      document.getElementById('kpiMonthlyRev').textContent = 'معادل ' + fmtSignedUsd((s.m1NetCfM * 1000) / p.usdRate) + ' / ماه';
+
+      document.getElementById('kpiEndCafeLabel').textContent = 'ارزش نهایی (ماه ' + fmtNum(p.horizonMonths) + ')';
+      document.getElementById('kpiEndCafe').textContent = fmtUsd(s.endCafeUsd);
+      document.getElementById('kpiEndCafeToman').textContent = 'حدود ' + fmtNum(s.endCafeTomanB, 1) + ' میلیارد ت روز';
+
+      const vsEl = document.getElementById('kpiVsUsd');
+      vsEl.textContent = fmtSignedUsd(s.diffUsd);
+      vsEl.className = 'kpi-val ' + (s.diffUsd >= 0 ? 'pos' : 'neg');
+      document.getElementById('kpiVsUsdSub').textContent = 'بازده واقعی: ' + fmtSigned(s.roiUsdPct, 1) + '٪ دلاری';
+
+      const vBox = document.getElementById('verdictBox');
+      const vTitle = document.getElementById('verdictTitle');
+      const vDesc = document.getElementById('verdictDesc');
+      const vPill = document.getElementById('verdictPill');
+      vPill.textContent = fmtSigned(s.roiUsdPct, 1) + '% USD';
+
+      if (s.roiUsdPct >= 20) {
+        vBox.className = 'verdict good';
+        vTitle.textContent = 'جمع‌بندی برای مریم: توجیه اقتصادی قوی (جلوتر از دلار)';
+        vDesc.textContent = 'با ساختار هزینه و فروش فعلی، پروژه علاوه بر جبران استهلاک دکور و فرسایش دلاری رهن، در پایان ' + fmtNum(p.horizonMonths) + ' ماه حدود ' + fmtUsd(s.diffUsd) + ' سود واقعی بالاتر از نگهداری دلار می‌سازد.';
+      } else if (s.roiUsdPct >= -5) {
+        vBox.className = 'verdict warn';
+        vTitle.textContent = 'جمع‌بندی برای مریم: لبه‌مرز و حساس به ریسک';
+        vDesc.textContent = 'نتیجه این سناریو بسیار نزدیک به نگهداری بی‌دردسر دلار است. هر افت ۱۰ تا ۱۵ درصدی در فروش، جهش بیشتر قیمت مواد یا محدودیت انرژی می‌تواند بازده واقعی را منفی کند.';
+      } else {
+        vBox.className = 'verdict bad';
+        vTitle.textContent = 'جمع‌بندی برای مریم: ریسک بالا و عقب‌تر از دلار';
+        vDesc.textContent = 'در این سناریو به دلیل سنگینی اجاره، بار قانونی پرسنل، استهلاک دکور و فرسایش دلاری رهن، در پایان ' + fmtNum(p.horizonMonths) + ' ماه حدود ' + fmtUsd(Math.abs(s.diffUsd)) + ' از نگهداری همین سرمایه در دلار عقب‌تر خواهید بود.';
+      }
+
+      renderChart(s);
+      renderCostBreakdown(s);
+      renderSensitivity(p);
+      renderSummary(s);
+    }
+
+    function renderCostBreakdown(s) {
+      const rev = Math.max(1, s.revEffM);
+      const items = [
+        { name: 'مواد اولیه و ضایعات', val: s.m1DirectCogsM + s.m1WastageM, color: '#e67e22' },
+        { name: 'اجاره / سهم مالک', val: s.p.rent + s.m1RevShareM, color: '#e74c3c' },
+        { name: 'پرسنل + بار قانونی', val: s.staffTotalM, color: '#9b59b6' },
+        { name: 'جاری، انرژی و واله', val: s.opexFixedM, color: '#4aa3df' },
+        { name: 'بسته‌بندی، پوز و مالیات', val: s.m1PackPlatM + s.m1TaxM, color: '#f1c40f' },
+        { name: s.m1NetCfM >= 0 ? 'سود خالص نقدی' : 'زیان ماهانه', val: Math.max(0, s.m1NetCfM), raw: s.m1NetCfM, color: s.m1NetCfM >= 0 ? '#2ecc71' : '#c0392b' }
+      ];
+
+      const totalForBar = items.reduce((a, b) => a + Math.max(0, b.val), 0) || 1;
+      document.getElementById('costBar').innerHTML = items.map(it => {
+        const w = (Math.max(0, it.val) / totalForBar) * 100;
+        return `<div class="cost-seg" style="width:${w.toFixed(2)}%;background:${it.color};"></div>`;
+      }).join('');
+
+      document.getElementById('costList').innerHTML = items.map(it => {
+        const dVal = it.raw !== undefined ? it.raw : it.val;
+        const pct = (dVal / rev) * 100;
+        return `
+          <div class="cost-chip">
+            <div class="cost-chip-top">
+              <span><span class="dot" style="background:${it.color};margin-left:4px;"></span>${it.name}</span>
+              <span>${fmtNum(pct, 1)}٪</span>
+            </div>
+            <strong>${fmtNum(dVal, 0)} م ت</strong>
+          </div>
+        `;
+      }).join('');
+
+      const netPct = (s.m1NetCfM / rev) * 100;
+      document.getElementById('marginSummary').textContent = 'حاشیه سود خالص نقدی: ' + fmtSigned(netPct, 1) + '٪';
+    }
+
+    function renderChart(s) {
+      const svg = document.getElementById('mainChart');
+      const wrap = document.getElementById('chartWrap');
+      const W = Math.max(280, Math.floor(wrap.clientWidth || 640));
+      const H = W < 440 ? 220 : 280;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+
+      const pad = { top: 16, right: 14, bottom: 28, left: W < 440 ? 48 : 62 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const data = s.timeline;
+      const getCafe = d => chartMode === 'usd' ? d.cafeUsd : d.cafeTomanB;
+      const getBench = d => chartMode === 'usd' ? d.benchUsd : d.benchTomanB;
+
+      let minV = Infinity, maxV = -Infinity;
+      data.forEach(d => {
+        minV = Math.min(minV, getCafe(d), getBench(d), 0);
+        maxV = Math.max(maxV, getCafe(d), getBench(d));
+      });
+      if (maxV === minV) maxV = minV + 10;
+      const span = maxV - minV;
+      minV = Math.min(0, minV - span * 0.06);
+      maxV = maxV + span * 0.10;
+
+      const xScale = m => pad.left + (m / (data.length - 1)) * plotW;
+      const yScale = v => pad.top + plotH - ((v - minV) / (maxV - minV)) * plotH;
+
+      const fontSize = W < 440 ? 10 : 11;
+      const gridLines = 4;
+      let html = '';
+
+      for (let i = 0; i <= gridLines; i++) {
+        const val = minV + ((maxV - minV) * i) / gridLines;
+        const y = yScale(val);
+        const label = chartMode === 'usd'
+          ? '$' + Math.round(val / 1000) + 'k'
+          : fmtNum(val, 0) + 'م';
+        html += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="var(--border)" stroke-dasharray="3,4" />`;
+        html += `<text x="${pad.left - 6}" y="${y + 4}" fill="var(--muted)" font-size="${fontSize}" text-anchor="end">${label}</text>`;
+      }
+
+      if (minV < 0) {
+        const y0 = yScale(0);
+        html += `<line x1="${pad.left}" y1="${y0}" x2="${W - pad.right}" y2="${y0}" stroke="#e74c3c" stroke-width="1.2" opacity="0.65" />`;
+      }
+
+      const maxTicks = W < 440 ? 4 : 7;
+      const step = Math.max(1, Math.ceil((data.length - 1) / maxTicks));
+      for (let i = 0; i < data.length; i += step) {
+        html += `<text x="${xScale(i)}" y="${H - 7}" fill="var(--muted)" font-size="${fontSize}" text-anchor="middle">ماه ${fmtNum(i)}</text>`;
+      }
+      if ((data.length - 1) % step !== 0) {
+        const i = data.length - 1;
+        html += `<text x="${xScale(i)}" y="${H - 7}" fill="var(--muted)" font-size="${fontSize}" text-anchor="middle">ماه ${fmtNum(i)}</text>`;
+      }
+
+      const benchPts = data.map((d, i) => `${xScale(i).toFixed(1)},${yScale(getBench(d)).toFixed(1)}`).join(' ');
+      const cafePts = data.map((d, i) => `${xScale(i).toFixed(1)},${yScale(getCafe(d)).toFixed(1)}`).join(' ');
+      const areaPts = `${xScale(0).toFixed(1)},${yScale(minV).toFixed(1)} ${cafePts} ${xScale(data.length - 1).toFixed(1)},${yScale(minV).toFixed(1)}`;
+
+      html += `<defs>
+        <linearGradient id="cafeGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#4aa3df" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#4aa3df" stop-opacity="0.01" />
+        </linearGradient>
+      </defs>`;
+      html += `<polygon points="${areaPts}" fill="url(#cafeGrad)" />`;
+      html += `<polyline fill="none" stroke="#d4a853" stroke-width="2.2" stroke-dasharray="6,5" points="${benchPts}" />`;
+      html += `<polyline fill="none" stroke="#4aa3df" stroke-width="2.7" points="${cafePts}" />`;
+
+      const hitW = plotW / data.length;
+      data.forEach((d, i) => {
+        const cx = xScale(i);
+        const cy = yScale(getCafe(d));
+        html += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="2.8" fill="#4aa3df" stroke="var(--surface)" stroke-width="1.2" />`;
+        html += `<rect x="${(cx - hitW / 2).toFixed(1)}" y="${pad.top}" width="${Math.max(10, hitW).toFixed(1)}" height="${plotH}" fill="transparent"
+          onmouseenter="showTip(event, ${i})" onmousemove="showTip(event, ${i})" onmouseleave="hideTip()" onclick="showTip(event, ${i})" />`;
+      });
+
+      svg.innerHTML = html;
+    }
+
+    function showTip(evt, idx) {
+      if (!lastSim) return;
+      const d = lastSim.timeline[idx];
+      const tip = document.getElementById('chartTooltip');
+      const wrap = document.getElementById('chartWrap').getBoundingClientRect();
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      const diff = d.cafeUsd - d.benchUsd;
+
+      tip.innerHTML = `
+        <div style="font-weight:800;color:#d4a853;margin-bottom:3px;">ماه ${fmtNum(d.m)} (دلار ${fmtNum(Math.round(d.usdRate))} هزت)</div>
+        <div>ارزش پروژه: <strong>${fmtUsd(d.cafeUsd)}</strong> (${fmtNum(d.cafeTomanB, 1)} م.ت)</div>
+        <div>نگهداری دلار: <strong>${fmtUsd(d.benchUsd)}</strong></div>
+        <div>اختلاف: <strong style="color:${diff >= 0 ? '#2ecc71' : '#e74c3c'};">${fmtSignedUsd(diff)}</strong></div>
+        ${d.m > 0 ? `<div style="border-top:1px solid #30363d;margin-top:4px;padding-top:3px;">نقد این ماه: ${fmtSigned(d.cfM, 0)} م.ت</div>` : ''}
+      `;
+
+      const tipW = 196;
+      let left = clientX - wrap.left + 8;
+      if (left + tipW > wrap.width - 4) left = Math.max(4, clientX - wrap.left - tipW - 8);
+      let top = clientY - wrap.top - 84;
+      if (top < 6) top = 6;
+
+      tip.style.left = left + 'px';
+      tip.style.top = top + 'px';
+      tip.style.opacity = '1';
+    }
+
+    function hideTip() {
+      document.getElementById('chartTooltip').style.opacity = '0';
+    }
+
+    function renderSensitivity(baseP) {
+      const tMults = [0.75, 0.9, 1.0, 1.15, 1.3];
+      const pMults = [0.85, 1.0, 1.15, 1.3];
+
+      let html = '<thead><tr><th style="width:22%;">مشتری \\ منو</th>';
+      pMults.forEach(pm => {
+        const lbl = pm === 1 ? 'فعلی' : (pm > 1 ? '+' + fmtNum(Math.round((pm - 1) * 100)) + '٪' : '−' + fmtNum(Math.round((1 - pm) * 100)) + '٪');
+        html += `<th>${lbl}</th>`;
+      });
+      html += '</tr></thead><tbody>';
+
+      tMults.forEach(tm => {
+        const baseCust = lastSim.menuM.dailyCust;
+        const custLbl = fmtNum(Math.round(baseCust * tm)) + (tm === 1 ? ' ★' : '');
+        html += `<tr><th>${custLbl}</th>`;
+        pMults.forEach(pm => {
+          const res = simulate(baseP, tm, pm);
+          const pct = res.roiUsdPct;
+          let bg = 'var(--red-soft)', col = 'var(--red)';
+          if (pct >= 15) { bg = 'var(--green-soft)'; col = 'var(--green)'; }
+          else if (pct >= -5) { bg = 'var(--amber-soft)'; col = 'var(--amber)'; }
+          const isCur = (tm === 1 && pm === 1) ? 'cell-current' : '';
+          html += `<td class="${isCur}" style="background:${bg};color:${col};">
+            <div style="direction:ltr;font-weight:800;">${fmtSignedUsdCompact(res.diffUsd)}</div>
+            <div style="font-size:0.64rem;opacity:0.86;direction:ltr;">${fmtSigned(pct, 0)}%</div>
+          </td>`;
+        });
+        html += '</tr>';
+      });
+      html += '</tbody>';
+      document.getElementById('sensTable').innerHTML = html;
+    }
+
+    function renderSummary(s) {
+      // Desktop table
+      let tbl = `
+        <thead>
+          <tr>
+            <th>دوره</th>
+            <th>فروش کل (میلیارد)</th>
+            <th>هزینه کل (میلیارد)</th>
+            <th>نقد خالص (میلیارد)</th>
+            <th>افت دلاری رهن</th>
+            <th>ارزش پروژه (دلار)</th>
+          </tr>
+        </thead>
+        <tbody>
+      `;
+      s.years.forEach(y => {
+        tbl += `
+          <tr>
+            <td><strong>سال ${fmtNum(y.year)}</strong><br/><span style="font-size:0.67rem;color:var(--muted);">دلار ${fmtNum(Math.round(y.usdRateEnd))} هزت</span></td>
+            <td>${fmtNum(y.revB, 1)}</td>
+            <td>${fmtNum(y.costB, 1)}</td>
+            <td class="${y.cfB >= 0 ? 'pos' : 'neg'}"><strong>${fmtSigned(y.cfB, 1)}</strong><br/><span style="font-size:0.67rem;direction:ltr;display:inline-block;">${fmtSignedUsd(y.cfUsd)}</span></td>
+            <td class="neg" style="direction:ltr;">${y.depositLossUsd > 0 ? '−$' + Math.round(y.depositLossUsd).toLocaleString('en-US') : '$0'}</td>
+            <td class="blu" style="direction:ltr;"><strong>${fmtUsd(y.cafeUsdEnd)}</strong></td>
+          </tr>
+        `;
+      });
+      tbl += '</tbody>';
+      document.getElementById('summaryTable').innerHTML = tbl;
+
+      // Mobile Cards (zero cramped columns!)
+      document.getElementById('summaryCards').innerHTML = s.years.map(y => `
+        <div class="year-card">
+          <div class="year-card-head">
+            <strong>سال ${fmtNum(y.year)} (تا ماه ${fmtNum(y.endMonth)})</strong>
+            <span style="font-size:0.72rem;color:var(--muted);">دلار پایان سال: ${fmtNum(Math.round(y.usdRateEnd))} هزت</span>
+          </div>
+          <div class="year-card-grid">
+            <div class="yc-item">
+              <span>فروش کل سال</span>
+              <strong>${fmtNum(y.revB, 1)} میلیارد ت</strong>
+            </div>
+            <div class="yc-item">
+              <span>هزینه کل سال</span>
+              <strong>${fmtNum(y.costB, 1)} میلیارد ت</strong>
+            </div>
+            <div class="yc-item">
+              <span>جریان نقد خالص</span>
+              <strong class="${y.cfB >= 0 ? 'pos' : 'neg'}">${fmtSigned(y.cfB, 1)} م.ت (<span style="direction:ltr;display:inline-block;">${fmtSignedUsd(y.cfUsd)}</span>)</strong>
+            </div>
+            <div class="yc-item">
+              <span>افت دلاری رهن</span>
+              <strong class="neg" style="direction:ltr;display:inline-block;">${y.depositLossUsd > 0 ? '−$' + Math.round(y.depositLossUsd).toLocaleString('en-US') : '$0'}</strong>
+            </div>
+            <div class="yc-item" style="grid-column: span 2; border-top: 1px dashed var(--border); padding-top: 6px;">
+              <span>ارزش کل پروژه در پایان سال ${fmtNum(y.year)}</span>
+              <strong class="blu" style="direction:ltr;display:inline-block;font-size:0.92rem;">${fmtUsd(y.cafeUsdEnd)}</strong>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function bindInputs() {
+      FIELDS.forEach(id => {
+        const num = document.getElementById(id);
+        const rng = document.getElementById(id + '_r');
+        num.addEventListener('input', () => {
+          rng.value = num.value;
+          clearPresetActive();
+          renderAll();
+        });
+        rng.addEventListener('input', () => {
+          num.value = rng.value;
+          clearPresetActive();
+          renderAll();
+        });
+      });
+    }
+
+    function clearPresetActive() {
+      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    }
+
+    function applyPreset(key, btn) {
+      const pr = PRESETS[key];
+      if (!pr) return;
+      FIELDS.forEach(id => {
+        if (pr[id] !== undefined) {
+          document.getElementById(id).value = pr[id];
+          document.getElementById(id + '_r').value = pr[id];
+        }
+      });
+      menuState = JSON.parse(JSON.stringify(pr.menu));
+      buildMenuCards();
+      clearPresetActive();
+      if (btn) btn.classList.add('active');
+      renderAll();
+    }
+
+    function setHorizon(m) {
+      horizonMonths = m;
+      [12, 24, 36].forEach(v => {
+        document.getElementById('h-' + v).classList.toggle('active', v === m);
+      });
+      renderAll();
+    }
+
+    function setChartMode(mode) {
+      chartMode = mode;
+      document.getElementById('modeUsd').classList.toggle('active', mode === 'usd');
+      document.getElementById('modeToman').classList.toggle('active', mode === 'toman');
+      renderAll();
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('light');
+    }
+
+    function copySummary() {
+      if (!lastSim) return;
+      const s = lastSim;
+      const p = s.p;
+      const text = [
+        'تحلیل اقتصادی پروژه کافه‌رستوران فرشته — اختصاصی برای مریم (دی ۱۴۰۵)',
+        `• سرمایه کل روز اول: ${fmtNum(s.totalInitialM / 1000, 1)} میلیارد تومان (${fmtUsd(s.totalInitialUsd)})`,
+        `• تفکیک: رهن ${fmtNum(p.deposit, 1)}م | دکور ${fmtNum(p.decor, 1)}م | تجهیزات ${fmtNum(p.equip, 1)}م | پیش‌راه‌اندازی و گردش ${fmtNum(p.preopen + p.workingCap, 1)}م`,
+        `• اجاره ماهانه: ${fmtNum(p.rent)} میلیون ت | مشارکت فروش: ${fmtNum(p.revShare)}٪ | پرسنل (${fmtNum(s.totalStaffCount)} نفر با بار قانونی): ${fmtNum(s.staffTotalM, 0)} میلیون ت`,
+        `• فروش ماهانه تعدیل‌شده: ${fmtNum(s.revEffM / 1000, 2)} میلیارد ت (~${fmtNum(Math.round(s.menuM.dailyCust))} مشتری/روز با میانگین فاکتور ${fmtNum(Math.round(s.menuM.avgCheckK))} هزار ت)`,
+        `• حاشیه سود ناخالص واقعی (پس از مواد و ضایعات): ${fmtNum(s.netGmRatio * 100, 1)}٪`,
+        `• سر به سر نقدی: ${fmtNum(s.beCashRevM / 1000, 2)} میلیارد/ماه | سر به سر واقعی: ${fmtNum(s.beRealRevM / 1000, 2)} میلیارد/ماه`,
+        `• سود/زیان خالص ماهانه فعلی: ${fmtSigned(s.m1NetCfM, 0)} میلیون تومان`,
+        `• مقایسه نهایی پس از ${fmtNum(p.horizonMonths)} ماه در برابر نگهداری دلار: ${fmtSignedUsd(s.diffUsd)} (${fmtSigned(s.roiUsdPct, 1)}٪)`
+      ].join('\n');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => alert('خلاصه عددی تحلیل در کلیپ‌بورد کپی شد.'));
+      } else {
+        prompt('متن زیر را کپی کنید:', text);
+      }
+    }
+
+    // Collapse heavy accordions by default on narrow mobile screens for instant readability
+    function initResponsiveAccordions() {
+      if (window.innerWidth < 1040) {
+        document.getElementById('menuDetails').open = false;
+        document.getElementById('grpCapex').open = false;
+        document.getElementById('grpStaff').open = false;
+      }
+    }
+
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (lastSim) renderChart(lastSim);
+      }, 120);
+    });
+
+    // Hide chart tooltip when tapping outside on touch devices
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('chartWrap');
+      if (wrap && !wrap.contains(e.target)) hideTip();
+    });
+
+    initResponsiveAccordions();
+    buildMenuCards();
+    bindInputs();
+    renderAll();
+  </script>
+</body>
+</html>
